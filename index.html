@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Analytics - Lakers vs Warriors</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #141923;
+            --bg-tertiary: #1e242f;
+            --accent-primary: #3b82f6;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-moderate: #334155;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .game-header {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 2px solid var(--border-moderate);
+        }
+        
+        .game-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .game-meta {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .final-score {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-top: 2rem;
+        }
+        
+        .separator {
+            color: var(--text-tertiary);
+            font-size: 3rem;
+        }
+        
+        .team-comparison {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+        }
+        
+        .team-stats {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-moderate);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+        
+        .team-stats h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-primary);
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-moderate);
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+        
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .team-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 40px 0;
+        }
+        
+        .team-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-moderate);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+        
+        .team-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .team-card p {
+            color: var(--text-tertiary);
+        }
+        
+        .game-narrative {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-moderate);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin-top: 40px;
+        }
+        
+        .game-narrative h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .game-narrative p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="game-header">
+            <h1>Lakers vs Warriors</h1>
+            <p class="game-meta">2026-03-28 • Staples Center</p>
+            <div class="final-score">
+                <span class="team-score">112</span>
+                <span class="separator">-</span>
+                <span class="team-score">108</span>
+            </div>
+        </header>
+        
+        <section class="team-comparison">
+            <div class="team-stats">
+                <h2>Lakers</h2>
+                <div class="stat-row">
+                    <span class="stat-label">Field Goal %</span>
+                    <span class="stat-value">51.9%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">3-Point %</span>
+                    <span class="stat-value">39.3%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Free Throw %</span>
+                    <span class="stat-value">77.3%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Total Rebounds</span>
+                    <span class="stat-value">33</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Assists</span>
+                    <span class="stat-value">21</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Turnovers</span>
+                    <span class="stat-value">9</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Points</span>
+                    <span class="stat-value">112</span>
+                </div>
+            </div>
+            
+            <div class="team-stats">
+                <h2>Warriors</h2>
+                <div class="stat-row">
+                    <span class="stat-label">Field Goal %</span>
+                    <span class="stat-value">50.7%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">3-Point %</span>
+                    <span class="stat-value">42.9%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Free Throw %</span>
+                    <span class="stat-value">76.5%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Total Rebounds</span>
+                    <span class="stat-value">34</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Assists</span>
+                    <span class="stat-value">21</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Turnovers</span>
+                    <span class="stat-value">9</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Points</span>
+                    <span class="stat-value">108</span>
+                </div>
+            </div>
+        </section>
+        
+        <section class="team-cards">
+            <a href="team_a.html" class="team-card">
+                <h2>Lakers</h2>
+                <p>View Full Roster Analysis →</p>
+            </a>
+            <a href="team_b.html" class="team-card">
+                <h2>Warriors</h2>
+                <p>View Full Roster Analysis →</p>
+            </a>
+        </section>
+        
+        <section class="game-narrative">
+            <h2>Game Story</h2>
+            <p>Lakers defeated their opponent 112-108 in a closely contested matchup. LeBron James led all players with an effectiveness rating of 22.7, scoring 35 points for Lakers.</p>
+        </section>
+    </div>
+</body>
+</html>
